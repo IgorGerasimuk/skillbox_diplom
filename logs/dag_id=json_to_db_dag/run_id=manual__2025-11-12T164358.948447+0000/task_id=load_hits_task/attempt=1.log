@@ -1,0 +1,353 @@
+[2025-11-12T16:44:28.648+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-11-12T16:44:28.926+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: json_to_db_dag.load_hits_task manual__2025-11-12T16:43:58.948447+00:00 [queued]>
+[2025-11-12T16:44:28.939+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: json_to_db_dag.load_hits_task manual__2025-11-12T16:43:58.948447+00:00 [queued]>
+[2025-11-12T16:44:28.939+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 2
+[2025-11-12T16:44:28.964+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): load_hits_task> on 2025-11-12 16:43:58.948447+00:00
+[2025-11-12T16:44:28.975+0000] {warnings.py:112} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=109) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-11-12T16:44:28.982+0000] {standard_task_runner.py:72} INFO - Started process 111 to run task
+[2025-11-12T16:44:28.979+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'json_to_db_dag', 'load_hits_task', 'manual__2025-11-12T16:43:58.948447+00:00', '--job-id', '34', '--raw', '--subdir', 'DAGS_FOLDER/json_to_db_dag.py', '--cfg-path', '/tmp/tmp42vwlk2i']
+[2025-11-12T16:44:28.983+0000] {standard_task_runner.py:105} INFO - Job 34: Subtask load_hits_task
+[2025-11-12T16:44:29.054+0000] {task_command.py:467} INFO - Running <TaskInstance: json_to_db_dag.load_hits_task manual__2025-11-12T16:43:58.948447+00:00 [running]> on host 4660aa233e97
+[2025-11-12T16:44:29.161+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='json_to_db_dag' AIRFLOW_CTX_TASK_ID='load_hits_task' AIRFLOW_CTX_EXECUTION_DATE='2025-11-12T16:43:58.948447+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-12T16:43:58.948447+00:00'
+[2025-11-12T16:44:29.163+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-11-12T16:44:29.191+0000] {logging_mixin.py:190} INFO - 
+=== Начало обработки hits: ga_hits_new_2022-01-02.json ===
+[2025-11-12T16:44:29.192+0000] {logging_mixin.py:190} INFO - 
+ Обрабатываем файл: ga_hits_new_2022-01-02.json
+[2025-11-12T16:44:30.932+0000] {logging_mixin.py:190} INFO -  Отчёт по файлу (hits):
+[2025-11-12T16:44:30.933+0000] {logging_mixin.py:190} INFO -   - Заполнено пропусков в 'hit_referer': 69861 значений (наиболее частое: 'RyYHIwqYcDKkTytaOQAh')
+[2025-11-12T16:44:30.933+0000] {logging_mixin.py:190} INFO -   - Заполнено пропусков в 'event_label': 38496 значений (наиболее частое: 'XxbqWJuslsWpmthfWlae')
+[2025-11-12T16:44:30.934+0000] {logging_mixin.py:190} INFO -  Общее число исправленных пропусков: 108357
+[2025-11-12T16:44:30.936+0000] {logging_mixin.py:190} INFO - Размер после очистки: 73499 строк × 9 столбцов
+[2025-11-12T16:44:58.938+0000] {logging_mixin.py:190} INFO -  Данные успешно загружены в hits, строк: 73499
+[2025-11-12T16:44:58.939+0000] {logging_mixin.py:190} INFO - === Конец обработки ga_hits_new_2022-01-02.json, записано в hits ===
+[2025-11-12T16:44:58.939+0000] {logging_mixin.py:190} INFO - 
+=== Начало обработки hits: ga_hits_new_2022-01-03.json ===
+[2025-11-12T16:44:58.940+0000] {logging_mixin.py:190} INFO - 
+ Обрабатываем файл: ga_hits_new_2022-01-03.json
+[2025-11-12T16:45:00.554+0000] {logging_mixin.py:190} INFO -  Отчёт по файлу (hits):
+[2025-11-12T16:45:00.555+0000] {logging_mixin.py:190} INFO -   - Заполнено пропусков в 'hit_referer': 78147 значений (наиболее частое: 'wDdUUjgrslBmiWBzRXYh')
+[2025-11-12T16:45:00.556+0000] {logging_mixin.py:190} INFO -   - Заполнено пропусков в 'event_label': 42873 значений (наиболее частое: 'XxbqWJuslsWpmthfWlae')
+[2025-11-12T16:45:00.557+0000] {logging_mixin.py:190} INFO -  Общее число исправленных пропусков: 121020
+[2025-11-12T16:45:00.557+0000] {logging_mixin.py:190} INFO - Размер после очистки: 81243 строк × 9 столбцов
+[2025-11-12T16:45:43.606+0000] {logging_mixin.py:190} INFO -  Данные успешно загружены в hits, строк: 81243
+[2025-11-12T16:45:43.607+0000] {logging_mixin.py:190} INFO - === Конец обработки ga_hits_new_2022-01-03.json, записано в hits ===
+[2025-11-12T16:45:43.608+0000] {logging_mixin.py:190} INFO - 
+=== Начало обработки hits: ga_hits_new_2022-01-04.json ===
+[2025-11-12T16:45:43.608+0000] {logging_mixin.py:190} INFO - 
+ Обрабатываем файл: ga_hits_new_2022-01-04.json
+[2025-11-12T16:45:45.741+0000] {logging_mixin.py:190} INFO -  Отчёт по файлу (hits):
+[2025-11-12T16:45:45.742+0000] {logging_mixin.py:190} INFO -   - Заполнено пропусков в 'hit_referer': 87478 значений (наиболее частое: 'RyYHIwqYcDKkTytaOQAh')
+[2025-11-12T16:45:45.743+0000] {logging_mixin.py:190} INFO -   - Заполнено пропусков в 'event_label': 50263 значений (наиболее частое: 'XxbqWJuslsWpmthfWlae')
+[2025-11-12T16:45:45.744+0000] {logging_mixin.py:190} INFO -  Общее число исправленных пропусков: 137741
+[2025-11-12T16:45:45.745+0000] {logging_mixin.py:190} INFO - Размер после очистки: 91576 строк × 9 столбцов
+[2025-11-12T16:45:48.249+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 182, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 215, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`web_analytics`.`hits`, CONSTRAINT `hits_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `sessions` (`session_id`) ON DELETE CASCADE)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/json_to_db_dag.py", line 42, in load_hits
+    load_to_db(df, table_name='hits')
+  File "/opt/airflow/dags/load_to_db.py", line 23, in load_to_db
+    df.to_sql(table_name, con=engine, if_exists='append', index=False)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/generic.py", line 3008, in to_sql
+    return sql.to_sql(
+           ^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 788, in to_sql
+    return pandas_sql.to_sql(
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1958, in to_sql
+    total_inserted = sql_engine.insert_records(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1507, in insert_records
+    raise err
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1498, in insert_records
+    return table.insert(chunksize=chunksize, method=method)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1059, in insert
+    num_inserted = exec_insert(conn, keys, chunk_iter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 951, in _execute_insert
+    result = conn.execute(self.table.insert(), data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1385, in execute
+    return meth(self, multiparams, params, _EMPTY_EXECUTION_OPTS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 334, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1577, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1953, in _execute_context
+    self._handle_dbapi_exception(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2134, in _handle_dbapi_exception
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 182, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 215, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+sqlalchemy.exc.IntegrityError: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`web_analytics`.`hits`, CONSTRAINT `hits_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `sessions` (`session_id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO hits (session_id, hit_date, hit_number, hit_type, hit_referer, hit_page_path, event_category, event_action, event_label) VALUES (%(session_id)s, %(hit_date)s, %(hit_number)s, %(hit_type)s, %(hit_referer)s, %(hit_page_path)s, %(event_category)s, %(event_action)s, %(event_label)s)]
+[parameters: ({'session_id': '4399494848731962682.1641307450.1641307450', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'sub_button_click', 'event_action': 'sub_offer_click', 'event_label': 'qiYaNXWlTgwMwlFuRQeQ'}, {'session_id': '6271402588882873440.1641294944.1641294944', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '6798785235226213490.1641299058.1641299058', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'sub_button_click', 'event_action': 'sub_offer_click', 'event_label': 'pukHgVMGSwMMGfmaQOKw'}, {'session_id': '8816212334290891076.1641247048.1641247048', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 6, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/faq', 'event_category': 'sub_page_view', 'event_action': 'sub_faq', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '6477948240457285226.1641278910.1641278910', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '190498362612779308.1641285934.1641285934', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'auth', 'event_action': 'start_auth', 'event_label': 'HClIOZiLmtUFnrgdHcEy'}, {'session_id': '190498362612779308.1641285934.1641285934', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'auth', 'event_action': 'show_phone_input', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '1659757694767338548.1641288756.1641288756', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}  ... displaying 10 of 91576 total bound parameter sets ...  {'session_id': '7495289168102516204.1641246551.1641246551', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 15, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'sberauto.com/cars?city=1&rental_page=rental_only&rental_car=rental_only&city=18', 'event_category': 'search_form', 'event_action': 'search_form_search_car_type_select', 'event_label': 'OEUNdyDUiDSNzQCUJtbr'}, {'session_id': '5298760923481385635.1641294499.1641294499', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 10, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'sberauto.com/cars?utm_source_initial=sbol&utm_medium_initial=banner&utm_campaign_initial=EtfLrwPWorOxUtcoUEYQ&utm_content_initial=XuLWchPRHivTUPkStLhY&city=1&rental_page=rental_only&rental_car=rental_only&city=18', 'event_category': 'search_form', 'event_action': 'search_form_search_car_type_select', 'event_label': 'OEUNdyDUiDSNzQCUJtbr'})]
+(Background on this error at: https://sqlalche.me/e/14/gkpj)
+[2025-11-12T16:45:48.279+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=json_to_db_dag, task_id=load_hits_task, run_id=manual__2025-11-12T16:43:58.948447+00:00, execution_date=20251112T164358, start_date=20251112T164428, end_date=20251112T164548
+[2025-11-12T16:45:48.939+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-11-12T16:45:48.940+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 34 for task load_hits_task ((pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`web_analytics`.`hits`, CONSTRAINT `hits_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `sessions` (`session_id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO hits (session_id, hit_date, hit_number, hit_type, hit_referer, hit_page_path, event_category, event_action, event_label) VALUES (%(session_id)s, %(hit_date)s, %(hit_number)s, %(hit_type)s, %(hit_referer)s, %(hit_page_path)s, %(event_category)s, %(event_action)s, %(event_label)s)]
+[parameters: ({'session_id': '4399494848731962682.1641307450.1641307450', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'sub_button_click', 'event_action': 'sub_offer_click', 'event_label': 'qiYaNXWlTgwMwlFuRQeQ'}, {'session_id': '6271402588882873440.1641294944.1641294944', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '6798785235226213490.1641299058.1641299058', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'sub_button_click', 'event_action': 'sub_offer_click', 'event_label': 'pukHgVMGSwMMGfmaQOKw'}, {'session_id': '8816212334290891076.1641247048.1641247048', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 6, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/faq', 'event_category': 'sub_page_view', 'event_action': 'sub_faq', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '6477948240457285226.1641278910.1641278910', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '190498362612779308.1641285934.1641285934', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'auth', 'event_action': 'start_auth', 'event_label': 'HClIOZiLmtUFnrgdHcEy'}, {'session_id': '190498362612779308.1641285934.1641285934', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'auth', 'event_action': 'show_phone_input', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '1659757694767338548.1641288756.1641288756', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}  ... displaying 10 of 91576 total bound parameter sets ...  {'session_id': '7495289168102516204.1641246551.1641246551', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 15, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'sberauto.com/cars?city=1&rental_page=rental_only&rental_car=rental_only&city=18', 'event_category': 'search_form', 'event_action': 'search_form_search_car_type_select', 'event_label': 'OEUNdyDUiDSNzQCUJtbr'}, {'session_id': '5298760923481385635.1641294499.1641294499', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 10, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'sberauto.com/cars?utm_source_initial=sbol&utm_medium_initial=banner&utm_campaign_initial=EtfLrwPWorOxUtcoUEYQ&utm_content_initial=XuLWchPRHivTUPkStLhY&city=1&rental_page=rental_only&rental_car=rental_only&city=18', 'event_category': 'search_form', 'event_action': 'search_form_search_car_type_select', 'event_label': 'OEUNdyDUiDSNzQCUJtbr'})]
+(Background on this error at: https://sqlalche.me/e/14/gkpj); 111)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 182, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 215, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`web_analytics`.`hits`, CONSTRAINT `hits_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `sessions` (`session_id`) ON DELETE CASCADE)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/json_to_db_dag.py", line 42, in load_hits
+    load_to_db(df, table_name='hits')
+  File "/opt/airflow/dags/load_to_db.py", line 23, in load_to_db
+    df.to_sql(table_name, con=engine, if_exists='append', index=False)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/generic.py", line 3008, in to_sql
+    return sql.to_sql(
+           ^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 788, in to_sql
+    return pandas_sql.to_sql(
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1958, in to_sql
+    total_inserted = sql_engine.insert_records(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1507, in insert_records
+    raise err
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1498, in insert_records
+    return table.insert(chunksize=chunksize, method=method)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 1059, in insert
+    num_inserted = exec_insert(conn, keys, chunk_iter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/sql.py", line 951, in _execute_insert
+    result = conn.execute(self.table.insert(), data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1385, in execute
+    return meth(self, multiparams, params, _EMPTY_EXECUTION_OPTS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 334, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1577, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1953, in _execute_context
+    self._handle_dbapi_exception(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2134, in _handle_dbapi_exception
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 182, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 215, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+sqlalchemy.exc.IntegrityError: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`web_analytics`.`hits`, CONSTRAINT `hits_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `sessions` (`session_id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO hits (session_id, hit_date, hit_number, hit_type, hit_referer, hit_page_path, event_category, event_action, event_label) VALUES (%(session_id)s, %(hit_date)s, %(hit_number)s, %(hit_type)s, %(hit_referer)s, %(hit_page_path)s, %(event_category)s, %(event_action)s, %(event_label)s)]
+[parameters: ({'session_id': '4399494848731962682.1641307450.1641307450', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'sub_button_click', 'event_action': 'sub_offer_click', 'event_label': 'qiYaNXWlTgwMwlFuRQeQ'}, {'session_id': '6271402588882873440.1641294944.1641294944', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '6798785235226213490.1641299058.1641299058', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'sub_button_click', 'event_action': 'sub_offer_click', 'event_label': 'pukHgVMGSwMMGfmaQOKw'}, {'session_id': '8816212334290891076.1641247048.1641247048', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 6, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/faq', 'event_category': 'sub_page_view', 'event_action': 'sub_faq', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '6477948240457285226.1641278910.1641278910', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '190498362612779308.1641285934.1641285934', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 4, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'auth', 'event_action': 'start_auth', 'event_label': 'HClIOZiLmtUFnrgdHcEy'}, {'session_id': '190498362612779308.1641285934.1641285934', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'auth', 'event_action': 'show_phone_input', 'event_label': 'XxbqWJuslsWpmthfWlae'}, {'session_id': '1659757694767338548.1641288756.1641288756', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 5, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'podpiska.sberauto.com/', 'event_category': 'offers', 'event_action': 'go_to_offer', 'event_label': 'XxbqWJuslsWpmthfWlae'}  ... displaying 10 of 91576 total bound parameter sets ...  {'session_id': '7495289168102516204.1641246551.1641246551', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 15, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'sberauto.com/cars?city=1&rental_page=rental_only&rental_car=rental_only&city=18', 'event_category': 'search_form', 'event_action': 'search_form_search_car_type_select', 'event_label': 'OEUNdyDUiDSNzQCUJtbr'}, {'session_id': '5298760923481385635.1641294499.1641294499', 'hit_date': datetime.datetime(2022, 1, 4, 0, 0, tzinfo=datetime.timezone.utc), 'hit_number': 10, 'hit_type': 'event', 'hit_referer': 'RyYHIwqYcDKkTytaOQAh', 'hit_page_path': 'sberauto.com/cars?utm_source_initial=sbol&utm_medium_initial=banner&utm_campaign_initial=EtfLrwPWorOxUtcoUEYQ&utm_content_initial=XuLWchPRHivTUPkStLhY&city=1&rental_page=rental_only&rental_car=rental_only&city=18', 'event_category': 'search_form', 'event_action': 'search_form_search_car_type_select', 'event_label': 'OEUNdyDUiDSNzQCUJtbr'})]
+(Background on this error at: https://sqlalche.me/e/14/gkpj)
+[2025-11-12T16:45:49.023+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2025-11-12T16:45:49.036+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-11-12T16:45:49.038+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

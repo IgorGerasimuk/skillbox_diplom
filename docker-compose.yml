@@ -1,0 +1,165 @@
+volumes:
+  mysql_data:
+  airflow_logs:
+  airflow_dags:
+  airflow_plugins:
+  airflow_data:
+
+networks:
+  airflow-net:
+
+services:
+  # ==========================
+  # MariaDB + Adminer
+  # ==========================
+  db:
+    image: mariadb:10.8
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass123
+      MARIADB_DATABASE: web_analytics
+      MARIADB_USER: analyst
+      MARIADB_PASSWORD: analyst123
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "analyst", "-panalyst123"]
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - airflow-net
+
+  adminer:
+    image: adminer:latest
+    environment:
+      ADMINER_DEFAULT_DB_DRIVER: mysql
+      ADMINER_DEFAULT_DB_HOST: db
+      ADMINER_DEFAULT_DB_NAME: web_analytics
+      ADMINER_DEFAULT_DB_USER: analyst
+      ADMINER_DEFAULT_DB_PASSWORD: analyst123
+      ADMINER_DESIGN: flat
+    ports:
+      - '8080:8080'
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - airflow-net
+
+  # ==========================
+  # Redis для Celery
+  # ==========================
+  redis:
+    image: redis:latest
+    restart: always
+    networks:
+      - airflow-net
+
+  # ==========================
+  # Airflow Services
+  # ==========================
+  airflow-init:
+    image: apache/airflow:2.10.1
+    environment:
+      &airflow-common-env
+      AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: mysql+mysqldb://analyst:analyst123@db:3306/web_analytics
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: mysql+mysqldb://analyst:analyst123@db:3306/web_analytics
+      AIRFLOW__CELERY__RESULT_BACKEND: db+mysql://analyst:analyst123@db:3306/web_analytics
+      AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./data:/opt/airflow/data
+    depends_on:
+      - db
+      - redis
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate
+        airflow users create           --username admin           --password admin           --firstname Air           --lastname Flow           --role Admin           --email admin@example.com
+    networks:
+      - airflow-net
+
+  airflow-webserver:
+    image: apache/airflow:2.10.1
+    environment:
+      <<: *airflow-common-env
+      _PIP_ADDITIONAL_REQUIREMENTS: "pymysql"
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./data:/opt/airflow/data
+    command: webserver
+    ports:
+      - 8081:8080
+    depends_on:
+      - airflow-init
+    networks:
+      - airflow-net
+
+  airflow-scheduler:
+    image: apache/airflow:2.10.1
+    environment:
+      <<: *airflow-common-env
+      _PIP_ADDITIONAL_REQUIREMENTS: "pymysql"
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./data:/opt/airflow/data
+    command: scheduler
+    depends_on:
+      - airflow-init
+    networks:
+      - airflow-net
+
+  airflow-worker:
+    image: apache/airflow:2.10.1
+    environment:
+      <<: *airflow-common-env
+      _PIP_ADDITIONAL_REQUIREMENTS: "pymysql"
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./data:/opt/airflow/data
+    command: celery worker
+    depends_on:
+      - airflow-init
+    networks:
+      - airflow-net
+
+  airflow-triggerer:
+    image: apache/airflow:2.10.1
+    environment:
+      <<: *airflow-common-env
+      _PIP_ADDITIONAL_REQUIREMENTS: "pymysql"
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./data:/opt/airflow/data
+    command: triggerer
+    depends_on:
+      - airflow-init
+    networks:
+      - airflow-net
+
+
+
